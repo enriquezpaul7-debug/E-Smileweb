@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite & data
+E-Smile-datos/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & PyInstaller artifacts
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# Node / Vercel
+node_modules/
+.vercel/
+
+# OS junk
+.DS_Store
+Thumbs.db

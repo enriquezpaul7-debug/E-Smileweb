@@ -54,12 +54,12 @@ async function readJsonBody(req, maxBytes = 20 * 1024 * 1024) {
 }
 
 function sbHeaders(extra = {}) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return {
-    apikey: key,
-    Authorization: `Bearer ${key}`,
-    ...extra,
-  };
+  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  const base = { apikey: key };
+  if (key && !key.startsWith("sb_")) {
+    base.Authorization = `Bearer ${key}`;
+  }
+  return { ...base, ...extra };
 }
 
 async function sbRest(path, { method = "GET", body, headers = {} } = {}) {
